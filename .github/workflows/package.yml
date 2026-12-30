@@ -1,0 +1,53 @@
+name: Package Extension
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate manifest.json
+        run: |
+          python3 -c '
+          import json
+          with open("manifest.json", "r", encoding="utf-8") as f:
+              m = json.load(f)
+          assert m["manifest_version"] == 3, "Expected MV3"
+          assert "name" in m and "version" in m
+          print(f"Validated {m[\"name\"]} v{m[\"version\"]}")
+          '
+
+      - name: Build unpacked zip
+        run: |
+          mkdir -p dist
+          zip -r dist/overleaf-focus.zip \
+            manifest.json \
+            *.js \
+            *.css \
+            *.html \
+            icons/ \
+            LICENSE \
+            README.md
+
+      - name: Upload zip artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: overleaf-focus
+          path: dist/overleaf-focus.zip
+
+      - name: Attach zip to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/overleaf-focus.zip

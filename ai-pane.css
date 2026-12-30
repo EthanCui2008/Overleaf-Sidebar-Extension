@@ -1,0 +1,74 @@
+/* In-page assistant pane.
+   The pane (#olf-ai) is a child of <html>, outside <body>. While it's open,
+   <body> is narrowed and given a transform, which makes it the containing
+   block for Overleaf's fixed/absolute-positioned UI. So the whole app,
+   PDF-only mode included, lays out in the space beside the pane.
+   --olf-ai-width and data-olf-side are set on <html> by ai-pane.js. */
+
+html.olf-ai-open {
+  overflow: hidden !important;
+}
+
+html.olf-ai-open body {
+  transform: translateZ(0);
+  width: calc(100vw - var(--olf-ai-width)) !important;
+  height: 100vh !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+}
+
+html.olf-ai-open[data-olf-side="left"] body {
+  margin-left: var(--olf-ai-width) !important;
+}
+
+#olf-ai {
+  display: none;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  width: var(--olf-ai-width);
+  z-index: 2147483002;
+  background: Canvas;
+}
+
+html.olf-ai-open #olf-ai { display: block; }
+
+html[data-olf-side="right"] #olf-ai {
+  right: 0;
+  border-left: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+html[data-olf-side="left"] #olf-ai {
+  left: 0;
+  border-right: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+#olf-ai iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Invisible drag handle straddling the inner edge. */
+.olf-ai-grip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  z-index: 1;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+html[data-olf-side="right"] .olf-ai-grip { left: -4px; }
+html[data-olf-side="left"] .olf-ai-grip { right: -4px; }
+
+html.olf-ai-resizing,
+html.olf-ai-resizing * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
+html.olf-ai-resizing #olf-ai iframe { pointer-events: none; }

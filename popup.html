@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <section>
+    <h2>Assistant</h2>
+    <div class="seg" role="radiogroup" aria-label="Assistant" data-key="provider"></div>
+    <a id="open-site" class="small-link" target="_blank" rel="noopener">Open in a tab ↗</a>
+  </section>
+
+  <section>
+    <h2>Show in</h2>
+    <div class="seg" role="radiogroup" aria-label="Show in" data-key="mode"></div>
+    <div id="page-options">
+      <div class="seg" role="radiogroup" aria-label="Side" data-key="side"></div>
+      <label class="check">
+        <input type="checkbox" id="keep-signed-in">
+        <span>Keep ChatGPT &amp; Claude signed in</span>
+      </label>
+      <p class="note">Needed for them to work in the page. While on, other sites' requests to them carry your login too.</p>
+    </div>
+  </section>
+
+  <section id="overleaf-controls" hidden>
+    <button id="assistant" type="button"><span></span><kbd>Alt+Shift+P</kbd></button>
+    <button id="pdf-only" type="button"><span>PDF only</span><kbd>Alt+P</kbd></button>
+  </section>
+
+  <p id="not-overleaf" class="note" hidden>Open an Overleaf project to show the assistant or PDF-only mode.</p>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

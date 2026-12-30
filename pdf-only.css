@@ -1,0 +1,64 @@
+/* PDF-only mode: hide everything except Overleaf's header and the PDF pane,
+   then pin the pane over the rest of the viewport, below the header
+   (--olf-top is set by content.js). visibility (not display) keeps
+   Overleaf's layout and editor state intact underneath. */
+
+/* Menus, tooltips and dialogs Overleaf portals to <body> (the recompile
+   dropdown, the header's Menu / Share dialogs) are exempted too, so they
+   stay usable above the pinned pane. */
+html.olf-pdf-only body *:not(
+  [data-olf-pdf], [data-olf-pdf] *,
+  [data-olf-header], [data-olf-header] *,
+  #olf-toast,
+  .dropdown-menu, .dropdown-menu *, .tooltip, .tooltip *,
+  [role="menu"], [role="menu"] *, [role="tooltip"], [role="tooltip"] *,
+  .modal, .modal *, .modal-backdrop, [role="dialog"], [role="dialog"] *
+) {
+  visibility: hidden !important;
+}
+
+html.olf-pdf-only :is(.dropdown-menu, .tooltip, [role="menu"], [role="tooltip"],
+                      .modal, .modal-backdrop, [role="dialog"]) {
+  visibility: visible !important;
+  z-index: 2147483001 !important;
+}
+
+html.olf-pdf-only [data-olf-header] {
+  visibility: visible !important;
+}
+
+html.olf-pdf-only [data-olf-pdf] {
+  visibility: visible !important;
+  position: fixed !important;
+  top: var(--olf-top, 0px) !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: none !important;
+  z-index: 2147483000 !important;
+}
+
+/* --- Toast --- */
+
+#olf-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 2147483001;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  font: 13px/1.4 system-ui, sans-serif;
+  color: #fff;
+  background: rgba(20, 20, 20, 0.85);
+  border-radius: 6px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+#olf-toast.olf-visible {
+  visibility: visible !important;
+  opacity: 1;
+}
